@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://bvakmlqtest3q"]
+
+[ext_resource type="Script" uid="uid://ddsk1njjyipjc" path="res://scripts/test_scene.gd" id="1_cguwc"]
+[ext_resource type="PackedScene" uid="uid://ch2qs6l3fiysv" path="res://Tile.tscn" id="1_mncer"]
+[ext_resource type="Texture2D" uid="uid://dkgteadjhgdhb" path="res://images/puzzle-game-01.png" id="2_wicfy"]
+[ext_resource type="Texture2D" uid="uid://e3y4tn7y6mg7" path="res://icon.svg" id="4_go42g"]
+
+[node name="TestScene" type="Node2D"]
+script = ExtResource("1_cguwc")
+puzzle_image = ExtResource("2_wicfy")
+
+[node name="TestTile" parent="." instance=ExtResource("1_mncer")]
+
+[node name="TestTextureRect" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(100, 100)
+offset_left = 167.0
+offset_top = 248.0
+offset_right = 555.0
+offset_bottom = 580.0
+texture = ExtResource("4_go42g")

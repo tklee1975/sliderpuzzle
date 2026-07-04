@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://p2yp8affc3na"]
+
+[ext_resource type="Script" uid="uid://cobwqa520l8pn" path="res://scripts/puzzle_board.gd" id="1_duxlf"]
+[ext_resource type="PackedScene" uid="uid://ch2qs6l3fiysv" path="res://Tile.tscn" id="2_sklkn"]
+[ext_resource type="Texture2D" uid="uid://dkgteadjhgdhb" path="res://images/puzzle-game-01.png" id="3_kessl"]
+
+[node name="PuzzleBoard" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_duxlf")
+tile_scene = ExtResource("2_sklkn")
+use_image = true
+puzzle_image = ExtResource("3_kessl")
