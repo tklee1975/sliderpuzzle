@@ -7,7 +7,18 @@
 [node name="PuzzleBoard" type="Control"]
 layout_mode = 3
 anchors_preset = 0
+offset_right = 500.0
+offset_bottom = 500.0
 script = ExtResource("1_duxlf")
 tile_scene = ExtResource("2_sklkn")
 use_image = true
 puzzle_image = ExtResource("3_kessl")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.933333, 0.933333, 0.933333, 1)

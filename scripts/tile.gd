@@ -17,6 +17,13 @@ var value: int = 0 :
 func _ready() -> void:
 	gui_input.connect(_on_gui_input)
 
+func set_number_label() -> void:
+	number_label.text = str(value)
+	bg.show()
+	number_label.show()
+	piece_image.hide()
+	
+
 # 設定圖片切片
 func set_piece_texture(source: Texture2D, region: Rect2) -> void:
 	var atlas = AtlasTexture.new()
@@ -25,7 +32,8 @@ func set_piece_texture(source: Texture2D, region: Rect2) -> void:
 	#print("region=", region, " source=", source)
 	use_image = true
 	piece_image.texture = atlas
-	piece_image.visible = true
+	piece_image.show()
+	
 
 func set_image(source: Texture2D) -> void: 
 	piece_image.texture = source
@@ -43,14 +51,11 @@ func _update_ui() -> void:
 		
 		if use_image:
 			bg.hide()
-			piece_image.show()
-			# 圖片模式下，將數字縮小並放到右下角半透明顯示
-			number_label.add_theme_color_override("font_color", Color(1, 1, 1, 0.7))
-			number_label.add_theme_font_size_override("font_size", 14)
-			number_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-			number_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+			number_label.hide();
+			piece_image.show()			
 		else:
 			bg.show()
+			number_label.show()
 			piece_image.hide()
 			# 數字模式下，數字置中且清晰顯示
 			number_label.remove_theme_color_override("font_color")

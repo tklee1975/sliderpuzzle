@@ -1,0 +1,64 @@
+[gd_scene load_steps=3 format=3 uid="uid://skyx6bpihi7f"]
+
+[ext_resource type="Script" uid="uid://b4vxfmb6e3gpa" path="res://scripts/hud.gd" id="1_k5de2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5xyro"]
+bg_color = Color(0.960784, 0.960784, 0.960784, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_k5de2")
+
+[node name="TopUI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TopUI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="MovesPanel" type="PanelContainer" parent="TopUI/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5xyro")
+
+[node name="MarginContainer" type="MarginContainer" parent="TopUI/HBoxContainer/MovesPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="MovesLabel" type="Label" parent="TopUI/HBoxContainer/MovesPanel/MarginContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "MOVES: 0"
+
+[node name="TimePanel" type="PanelContainer" parent="TopUI/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5xyro")
+
+[node name="MarginContainer" type="MarginContainer" parent="TopUI/HBoxContainer/TimePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="TimeLabel" type="Label" parent="TopUI/HBoxContainer/TimePanel/MarginContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "TIME: 0:00"

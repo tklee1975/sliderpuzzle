@@ -1,0 +1,147 @@
+[gd_scene load_steps=6 format=3 uid="uid://dnmau1fgfdovi"]
+
+[ext_resource type="Script" uid="uid://cspkptw4n3pcf" path="res://scripts/win_screen.gd" id="1_0eiwq"]
+[ext_resource type="Texture2D" uid="uid://dkgteadjhgdhb" path="res://images/puzzle-game-01.png" id="1_a03an"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0eiwq"]
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a03an"]
+content_margin_left = 40.0
+content_margin_top = 20.0
+content_margin_right = 40.0
+content_margin_bottom = 20.0
+bg_color = Color(0.898039, 0.898039, 0.898039, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cx6km"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0, 0.356863, 0.772549, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[node name="WinScreen" type="CanvasLayer"]
+script = ExtResource("1_0eiwq")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.988235, 0.988235, 0.988235, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Label" type="Label" parent="CenterContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.133333, 0.133333, 0.133333, 1)
+theme_override_font_sizes/font_size = 30
+text = "PUZZLE SOLVED"
+horizontal_alignment = 1
+
+[node name="ImageContainer" type="PanelContainer" parent="CenterContainer/VBox"]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0eiwq")
+
+[node name="CompletedImage" type="TextureRect" parent="CenterContainer/VBox/ImageContainer"]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 2
+texture = ExtResource("1_a03an")
+expand_mode = 5
+stretch_mode = 4
+
+[node name="StatsBox" type="PanelContainer" parent="CenterContainer/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_a03an")
+
+[node name="HBox" type="HBoxContainer" parent="CenterContainer/VBox/StatsBox"]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="MovesVBox" type="VBoxContainer" parent="CenterContainer/VBox/StatsBox/HBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="CenterContainer/VBox/StatsBox/HBox/MovesVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.333333, 0.333333, 0.333333, 1)
+theme_override_font_sizes/font_size = 16
+text = "MOVES"
+horizontal_alignment = 1
+
+[node name="MovesValue" type="Label" parent="CenterContainer/VBox/StatsBox/HBox/MovesVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "22"
+horizontal_alignment = 1
+
+[node name="MovesBest" type="Label" parent="CenterContainer/VBox/StatsBox/HBox/MovesVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.333333, 0.333333, 0.333333, 1)
+theme_override_font_sizes/font_size = 16
+text = "BEST: 22"
+horizontal_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="CenterContainer/VBox/StatsBox/HBox"]
+layout_mode = 2
+
+[node name="TimeVBox" type="VBoxContainer" parent="CenterContainer/VBox/StatsBox/HBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="CenterContainer/VBox/StatsBox/HBox/TimeVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.333333, 0.333333, 0.333333, 1)
+theme_override_font_sizes/font_size = 16
+text = "TIMES"
+horizontal_alignment = 1
+
+[node name="TimeValue" type="Label" parent="CenterContainer/VBox/StatsBox/HBox/TimeVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "12:33"
+horizontal_alignment = 1
+
+[node name="TimeBest" type="Label" parent="CenterContainer/VBox/StatsBox/HBox/TimeVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.333333, 0.333333, 0.333333, 1)
+theme_override_font_sizes/font_size = 16
+text = "BEST: 03:22"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CenterContainer/VBox"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="RestartButton" type="Button" parent="CenterContainer/VBox"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_cx6km")
+text = "RESTART PUZZLE"

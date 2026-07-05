@@ -18,7 +18,7 @@ var tile_nodes: Dictionary = {}
 var is_animating: bool = false
 
 func _ready() -> void:
-	randomize()
+	#randomize() # moved to GameManager
 	_init_default_board()
 	_generate_board_ui()
 	shuffle_board()
@@ -50,8 +50,8 @@ func _generate_board_ui() -> void:
 	var tile_size = (board_pixel_size - total_gap) / float(grid_size)
 	var tile_size_vec = Vector2(tile_size, tile_size)
 	
-	var offset_x = (600.0 - board_pixel_size) / 2.0
-	var offset_y = (800.0 - board_pixel_size) / 2.0
+	var offset_x = 0 # (600.0 - board_pixel_size) / 2.0
+	var offset_y = 0 # (800.0 - board_pixel_size) / 2.0
 	
 	# 如果使用圖片，計算原圖每一塊的像素大小
 	var img_piece_size = 0.0
@@ -83,7 +83,8 @@ func _generate_board_ui() -> void:
 			var region = Rect2(img_col * img_piece_size, img_row * img_piece_size, img_piece_size, img_piece_size)
 			#var region = Rect2(0, 0, 100, 100)
 			tile.set_piece_texture(puzzle_image, region)
-		
+		else: 
+			tile.set_number_label()
 		
 		
 		
@@ -142,8 +143,8 @@ func _move_empty_to_bottom_right(empty_idx: int) -> int:
 func _update_all_tile_positions_instant() -> void:
 	var total_gap = gap * (grid_size - 1)
 	var tile_size = (board_pixel_size - total_gap) / float(grid_size)
-	var offset_x = (600.0 - board_pixel_size) / 2.0
-	var offset_y = (800.0 - board_pixel_size) / 2.0
+	var offset_x = 0 #(600.0 - board_pixel_size) / 2.0
+	var offset_y = 0 #(800.0 - board_pixel_size) / 2.0
 	for index in range(board.size()):
 		var val = board[index]
 		if val == 0: continue
@@ -170,8 +171,8 @@ func _move_tile(from_index: int, to_index: int, val: int) -> void:
 	var to_coord = index_to_coord(to_index)
 	var total_gap = gap * (grid_size - 1)
 	var tile_size = (board_pixel_size - total_gap) / float(grid_size)
-	var offset_x = (600.0 - board_pixel_size) / 2.0
-	var offset_y = (800.0 - board_pixel_size) / 2.0
+	var offset_x = 0 #(600.0 - board_pixel_size) / 2.0
+	var offset_y = 0 #(800.0 - board_pixel_size) / 2.0
 	var target_pos = _calculate_tile_position(to_coord.x, to_coord.y, tile_size, offset_x, offset_y)
 	
 	is_animating = true
