@@ -2,6 +2,7 @@ class_name WinScreen
 extends CanvasLayer
 
 signal play_again_pressed
+signal title_pressed
 
 # 綁定 UI 節點
 @onready var completed_image: TextureRect = $CenterContainer/VBox/ImageContainer/CompletedImage
@@ -10,6 +11,7 @@ signal play_again_pressed
 @onready var time_value: Label = $CenterContainer/VBox/StatsBox/HBox/TimeVBox/TimeValue
 @onready var time_best: Label = $CenterContainer/VBox/StatsBox/HBox/TimeVBox/TimeBest
 @onready var restart_button: Button = $CenterContainer/VBox/RestartButton
+@onready var title_button: Button = $CenterContainer/VBox/TitleButton
 
 const SAVE_PATH = "user://puzzle_records.cfg"
 
@@ -18,6 +20,7 @@ func _ready() -> void:
 	hide_screen()
 	# 綁定按鈕信號
 	restart_button.pressed.connect(func(): play_again_pressed.emit())
+	title_button.pressed.connect(func(): title_pressed.emit())
 
 # 顯示結果並傳入當前使用的圖片
 func show_result(moves: int, elapsed: float, image: Texture2D = null) -> void:

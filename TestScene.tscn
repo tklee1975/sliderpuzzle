@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ddsk1njjyipjc" path="res://scripts/test_scene.gd" id="1_cguwc"]
 [ext_resource type="PackedScene" uid="uid://ch2qs6l3fiysv" path="res://Tile.tscn" id="1_mncer"]
-[ext_resource type="Texture2D" uid="uid://dkgteadjhgdhb" path="res://images/puzzle-game-01.png" id="2_wicfy"]
+[ext_resource type="Texture2D" uid="uid://dq54mvsgvq0qr" path="res://images/puzzle-game-01.png" id="2_wicfy"]
 [ext_resource type="Texture2D" uid="uid://e3y4tn7y6mg7" path="res://icon.svg" id="4_go42g"]
 
 [node name="TestScene" type="Node2D"]

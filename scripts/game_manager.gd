@@ -15,8 +15,12 @@ func _ready() -> void:
 	# 【新增】監聽 WinScreen 的再玩一次信號
 	if win_screen:
 		win_screen.play_again_pressed.connect(_on_play_again)
+		win_screen.title_pressed.connect(_on_title)
 		
 	if board and hud:
+		# 【新增】綁定 HUD 的放棄按鈕信號
+		hud.give_up_pressed.connect(_on_give_up)
+	
 		call_deferred("start_game")
 
 func start_game() -> void:
@@ -51,3 +55,13 @@ func _on_puzzle_board_moved() -> void:
 func _on_play_again() -> void:
 	win_screen.hide_screen()
 	start_game()
+	
+func _on_title() -> void:
+	# 切換場景
+	get_tree().change_scene_to_file("res://TitleScreen.tscn")
+
+
+# 【新增】處理放棄按鈕的邏輯
+func _on_give_up() -> void:
+	get_tree().change_scene_to_file("res://TitleScreen.tscn")
+	

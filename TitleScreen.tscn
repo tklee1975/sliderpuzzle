@@ -1,0 +1,222 @@
+[gd_scene load_steps=17 format=3 uid="uid://bahkqmofe4ow1"]
+
+[ext_resource type="Texture2D" uid="uid://dq54mvsgvq0qr" path="res://images/puzzle-game-01.png" id="2_1xr1c"]
+[ext_resource type="Texture2D" uid="uid://d1pofga48iofj" path="res://images/puzzle-game-00.png" id="2_2k3je"]
+[ext_resource type="Script" uid="uid://21qu7q1wheyx" path="res://scripts/title_screen.gd" id="2_tu0on"]
+[ext_resource type="Texture2D" uid="uid://dgiogo0ue8syg" path="res://images/puzzle-game-02.png" id="3_c6htr"]
+[ext_resource type="Texture2D" uid="uid://d337jnjwpeyoo" path="res://images/puzzle-game-03.png" id="4_8skst"]
+[ext_resource type="Texture2D" uid="uid://du110fffkhlvn" path="res://images/puzzle-game-04.png" id="5_nlxhl"]
+[ext_resource type="Texture2D" uid="uid://dvapu2tdc8cro" path="res://images/puzzle-game-05.png" id="6_iury2"]
+[ext_resource type="Texture2D" uid="uid://h530o7j53m80" path="res://images/puzzle-game-06.png" id="7_fgk7k"]
+[ext_resource type="Texture2D" uid="uid://bw72qe2kpt24x" path="res://images/puzzle-game-07.png" id="8_s4ikd"]
+[ext_resource type="Texture2D" uid="uid://ddwcttjyxvros" path="res://images/puzzle-game-08.png" id="9_7invk"]
+[ext_resource type="Texture2D" uid="uid://db5duducu6naa" path="res://images/puzzle-game-09.png" id="10_m8vxo"]
+[ext_resource type="Texture2D" uid="uid://33f55a5c7mbj" path="res://images/puzzle-game-10.png" id="11_15pvn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pkhjh"]
+content_margin_left = 30.0
+content_margin_top = 30.0
+content_margin_right = 30.0
+content_margin_bottom = 30.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0eiwq"]
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a03an"]
+content_margin_left = 40.0
+content_margin_top = 20.0
+content_margin_right = 40.0
+content_margin_bottom = 20.0
+bg_color = Color(0.898039, 0.898039, 0.898039, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cx6km"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0, 0.356863, 0.772549, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_tu0on")
+available_images = Array[Texture2D]([ExtResource("2_2k3je"), ExtResource("3_c6htr"), ExtResource("4_8skst"), ExtResource("5_nlxhl"), ExtResource("6_iury2"), ExtResource("7_fgk7k"), ExtResource("8_s4ikd"), ExtResource("9_7invk"), ExtResource("10_m8vxo"), ExtResource("11_15pvn"), ExtResource("2_1xr1c")])
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.988235, 0.988235, 0.988235, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Label" type="Label" parent="CenterContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.133333, 0.133333, 0.133333, 1)
+theme_override_font_sizes/font_size = 30
+text = "SLIDER PUZZLE"
+horizontal_alignment = 1
+
+[node name="ImageSelection" type="HBoxContainer" parent="CenterContainer/VBox"]
+layout_mode = 2
+
+[node name="PrevButton" type="Button" parent="CenterContainer/VBox/ImageSelection"]
+layout_mode = 2
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxFlat_pkhjh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_pkhjh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pkhjh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pkhjh")
+theme_override_styles/normal = SubResource("StyleBoxFlat_pkhjh")
+text = "<"
+
+[node name="ImageContainer" type="PanelContainer" parent="CenterContainer/VBox/ImageSelection"]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0eiwq")
+
+[node name="PreviewImage" type="TextureRect" parent="CenterContainer/VBox/ImageSelection/ImageContainer"]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 2
+texture = ExtResource("2_1xr1c")
+expand_mode = 5
+stretch_mode = 4
+
+[node name="NextButton" type="Button" parent="CenterContainer/VBox/ImageSelection"]
+layout_mode = 2
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxFlat_pkhjh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_pkhjh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pkhjh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pkhjh")
+theme_override_styles/normal = SubResource("StyleBoxFlat_pkhjh")
+text = ">"
+
+[node name="DifficultyBox" type="HBoxContainer" parent="CenterContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Label" type="Label" parent="CenterContainer/VBox/DifficultyBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "DIFFICULTY:"
+
+[node name="DifficultyOption" type="OptionButton" parent="CenterContainer/VBox/DifficultyBox"]
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+flat = true
+item_count = 1
+popup/item_0/text = "3 x 3"
+popup/item_0/id = 0
+
+[node name="StatsBox" type="PanelContainer" parent="CenterContainer/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_a03an")
+
+[node name="HBox" type="HBoxContainer" parent="CenterContainer/VBox/StatsBox"]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="MovesVBox" type="VBoxContainer" parent="CenterContainer/VBox/StatsBox/HBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="CenterContainer/VBox/StatsBox/HBox/MovesVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.333333, 0.333333, 0.333333, 1)
+theme_override_font_sizes/font_size = 16
+text = "BEST MOVES "
+horizontal_alignment = 1
+
+[node name="MovesValue" type="Label" parent="CenterContainer/VBox/StatsBox/HBox/MovesVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "22"
+horizontal_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="CenterContainer/VBox/StatsBox/HBox"]
+layout_mode = 2
+
+[node name="TimeVBox" type="VBoxContainer" parent="CenterContainer/VBox/StatsBox/HBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="CenterContainer/VBox/StatsBox/HBox/TimeVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.333333, 0.333333, 0.333333, 1)
+theme_override_font_sizes/font_size = 16
+text = "BEST TIMES"
+horizontal_alignment = 1
+
+[node name="TimeValue" type="Label" parent="CenterContainer/VBox/StatsBox/HBox/TimeVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "12:33"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CenterContainer/VBox"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="CenterContainer/VBox"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/focus = SubResource("StyleBoxFlat_cx6km")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cx6km")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cx6km")
+theme_override_styles/normal = SubResource("StyleBoxFlat_cx6km")
+text = "START GAME"

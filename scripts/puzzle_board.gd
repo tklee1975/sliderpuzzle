@@ -18,6 +18,19 @@ var tile_nodes: Dictionary = {}
 var is_animating: bool = false
 
 func _ready() -> void:
+	randomize()
+	
+	# ==========================================
+	# 【新增】從 GameConfig 讀取全域設定
+	# ==========================================
+	grid_size = GameConfig.grid_size
+	
+	var user_tex = load(GameConfig.selected_image_path) as Texture2D
+	if user_tex:
+		puzzle_image = user_tex
+		use_image = true # 強制開啟圖片模式
+	# ==========================================
+	
 	#randomize() # moved to GameManager
 	_init_default_board()
 	_generate_board_ui()

@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="SliderPuzzle"
-run/main_scene="uid://mk1s47ay1puu"
+run/main_scene="uid://bahkqmofe4ow1"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameConfig="*res://scripts/game_config.gd"
 
 [display]
 
